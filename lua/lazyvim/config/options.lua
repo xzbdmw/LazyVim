@@ -32,12 +32,10 @@ opt.autowrite = true -- Enable auto write
 if not vim.env.SSH_TTY then
   -- only set clipboard if not in ssh, to make sure the OSC 52
   -- integration works automatically. Requires Neovim >= 0.10.0
-  opt.clipboard = "unnamedplus" -- Sync with system clipboard
+  -- opt.clipboard = "unnamedplus" -- Sync with system clipboard
 end
 
-opt.completeopt = "menu,menuone,noselect"
 opt.conceallevel = 2 -- Hide * markup for bold and italic, but not markers with substitutions
-opt.confirm = true -- Confirm to save changes before exiting modified buffer
 opt.cursorline = true -- Enable highlighting of the current line
 opt.expandtab = true -- Use spaces instead of tabs
 opt.formatoptions = "jcroqlnt" -- tcqj
@@ -72,11 +70,10 @@ if not vim.g.vscode then
   opt.timeoutlen = 300 -- Lower than default (1000) to quickly trigger which-key
 end
 opt.undofile = true
-opt.undolevels = 10000
+opt.undolevels = 200
 opt.updatetime = 200 -- Save swap file and trigger CursorHold
 opt.virtualedit = "block" -- Allow cursor to move where there is no text in visual block mode
 opt.wildmode = "longest:full,full" -- Command-line completion mode
-opt.winminwidth = 5 -- Minimum window width
 opt.wrap = false -- Disable line wrap
 opt.fillchars = {
   foldopen = "",
@@ -95,21 +92,21 @@ end
 vim.opt.foldlevel = 99
 
 if vim.fn.has("nvim-0.9.0") == 1 then
-  vim.opt.statuscolumn = [[%!v:lua.require'lazyvim.util'.ui.statuscolumn()]]
-  vim.opt.foldtext = "v:lua.require'lazyvim.util'.ui.foldtext()"
+  -- vim.opt.statuscolumn = [[%!v:lua.require'lazyvim.util'.ui.statuscolumn()]]
+  -- vim.opt.foldtext = "v:lua.require'lazyvim.util'.ui.foldtext()"
 end
 
 -- HACK: causes freezes on <= 0.9, so only enable on >= 0.10 for now
-if vim.fn.has("nvim-0.10") == 1 then
-  vim.opt.foldmethod = "expr"
-  vim.opt.foldexpr = "v:lua.require'lazyvim.util'.ui.foldexpr()"
-  vim.opt.foldtext = ""
-  vim.opt.fillchars = "fold: "
-else
-  vim.opt.foldmethod = "indent"
-end
+-- if vim.fn.has("nvim-0.10") == 1 then
+--   vim.opt.foldmethod = "expr"
+--   vim.opt.foldexpr = "v:lua.require'lazyvim.util'.ui.foldexpr()"
+--   vim.opt.foldtext = ""
+--   vim.opt.fillchars = "fold: "
+-- else
+--   vim.opt.foldmethod = "indent"
+-- end
 
-vim.o.formatexpr = "v:lua.require'lazyvim.util'.format.formatexpr()"
+-- vim.o.formatexpr = "v:lua.require'lazyvim.util'.format.formatexpr()"
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
