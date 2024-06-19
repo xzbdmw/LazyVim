@@ -101,7 +101,7 @@ function M.statuscolumn()
 
   if show_signs then
     ---@type Sign?,Sign?,Sign?
-    local left, right, fold
+    local left, right
     for _, s in ipairs(M.get_signs(buf, vim.v.lnum)) do
       if s.name and (s.name:find("GitSign") or s.name:find("MiniDiffSign")) then
         right = s
@@ -112,15 +112,10 @@ function M.statuscolumn()
     if vim.v.virtnum ~= 0 then
       left = nil
     end
-    vim.api.nvim_win_call(win, function()
-      if vim.fn.foldclosed(vim.v.lnum) >= 0 then
-        fold = { text = vim.opt.fillchars:get().foldclose or "", texthl = "Folded" }
-      end
-    end)
     -- Left: mark or non-git sign
-    components[1] = M.icon(M.get_mark(buf, vim.v.lnum) or left)
+    components[1] = M.icon(left)
     -- Right: fold icon or git sign (only if file)
-    components[3] = is_file and M.icon(fold or right) or ""
+    components[3] = is_file and M.icon(right) or ""
   end
 
   -- Numbers in Neovim are weird
