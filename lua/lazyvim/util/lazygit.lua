@@ -81,6 +81,7 @@ function M.open(opts)
     end
   end
 
+  opts.esc_esc = true
   return LazyVim.terminal(cmd, opts)
 end
 
