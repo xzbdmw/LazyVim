@@ -142,7 +142,7 @@ return {
           if client.supports_method("textDocument/codeLens") then
             vim.lsp.codelens.refresh()
             --- autocmd BufEnter,CursorHold,InsertLeave <buffer> lua vim.lsp.codelens.refresh()
-            vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
+            vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
               buffer = buffer,
               callback = vim.lsp.codelens.refresh,
             })
@@ -163,7 +163,6 @@ return {
       end
 
       vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
-
       local servers = opts.servers
       local has_cmp, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
       local capabilities = vim.tbl_deep_extend(
@@ -212,7 +211,7 @@ return {
       end
 
       if have_mason then
-        mlsp.setup({ ensure_installed = ensure_installed, handlers = { setup } })
+        mlsp.setup({ ensure_installed = {}, handlers = { setup } })
       end
 
       if LazyVim.lsp.get_config("denols") and LazyVim.lsp.get_config("tsserver") then
@@ -252,19 +251,19 @@ return {
           })
         end, 100)
       end)
-      local function ensure_installed()
-        for _, tool in ipairs(opts.ensure_installed) do
-          local p = mr.get_package(tool)
-          if not p:is_installed() then
-            p:install()
-          end
-        end
-      end
-      if mr.refresh then
-        mr.refresh(ensure_installed)
-      else
-        ensure_installed()
-      end
+      -- local function ensure_installed()
+      --   for _, tool in ipairs(opts.ensure_installed) do
+      --     local p = mr.get_package(tool)
+      --     if not p:is_installed() then
+      --       p:install()
+      --     end
+      --   end
+      -- end
+      -- if mr.refresh then
+      --   mr.refresh(ensure_installed)
+      -- else
+      --   ensure_installed()
+      -- end
     end,
   },
 }
