@@ -56,7 +56,7 @@ function M.open(opts)
     ctrl_hjkl = false,
   }, opts or {})
 
-  local cmd = { "lazygit" }
+  local cmd = { "/Users/xzb/go/bin/lazygit" }
   vim.list_extend(cmd, opts.args or {})
 
   if vim.g.lazygit_config then
