@@ -21,7 +21,7 @@ local M = setmetatable({}, {
 ---@field unstagedChangesColor LazyGitColor
 M.theme = {
   [241] = { fg = "Special" },
-  activeBorderColor = { fg = "MatchParen", bold = true },
+  activeBorderColor = { fg = "@variable.member", bold = true },
   cherryPickedCommitBgColor = { fg = "Identifier" },
   cherryPickedCommitFgColor = { fg = "Function" },
   defaultFgColor = { fg = "Normal" },
