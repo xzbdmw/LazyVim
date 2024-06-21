@@ -132,6 +132,7 @@ end, { desc = "Lazygit (Root Dir)" })
 map("n", "<leader>g", function()
   require("treesitter-context").close_all()
   LazyVim.lazygit( { cwd = LazyVim.root.git() })
+  FeedKeys("<C-v><c-l>", "n")
 end, { desc = "Lazygit (Root Dir)" })
 
 -- highlights under cursor
