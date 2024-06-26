@@ -157,7 +157,7 @@ map("t", "<C-l>", "<cmd>wincmd l<cr>", { desc = "Go to Right Window" })
 
 
 map("t", "<esc>", function ()
-  return "<c-v><f8>"
+    return "<c-c>"
 end, { expr = true,desc = "esc hide" })
 
 map("t", "<c-_>", "<cmd>close<cr>", { desc = "which_key_ignore" })
