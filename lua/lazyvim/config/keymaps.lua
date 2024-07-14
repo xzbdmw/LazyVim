@@ -125,11 +125,8 @@ map("n", "<leader>uT", function() if vim.b.ts_highlight then vim.treesitter.stop
 map("n", "<leader>ub", function() LazyVim.toggle("background", false, {"light", "dark"}) end, { desc = "Toggle Background" })
 
 -- lazygit
-map("n", "<c-g>", function()
-  require("treesitter-context").close_all()
-  LazyVim.lazygit( { cwd = LazyVim.root.git() })
-end, { desc = "Lazygit (Root Dir)" })
 map("n", "<leader>g", function()
+  _G.lazygit_previous_win = vim.api.nvim_get_current_win()
   require("treesitter-context").close_all()
   LazyVim.lazygit( { cwd = LazyVim.root.git() })
   FeedKeys("<C-v><c-l>", "n")
