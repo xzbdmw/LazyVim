@@ -127,7 +127,6 @@ map("n", "<leader>ub", function() LazyVim.toggle("background", false, {"light", 
 -- lazygit
 map("n", "<leader>g", function()
   _G.lazygit_previous_win = vim.api.nvim_get_current_win()
-  require("treesitter-context").close_all()
   LazyVim.lazygit( { cwd = LazyVim.root.git() })
   FeedKeys("<C-v><c-l>", "n")
 end, { desc = "Lazygit (Root Dir)" })
