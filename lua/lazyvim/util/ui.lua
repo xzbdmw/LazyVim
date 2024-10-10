@@ -103,10 +103,10 @@ function M.statuscolumn()
     ---@type Sign?,Sign?,Sign?
     local left, right
     for _, s in ipairs(M.get_signs(buf, vim.v.lnum)) do
-      if s.name and (s.name:find("GitSignsStaged")) then
+      if s.name and (vim.startswith(s.name, "GitSignsStaged")) then
         goto continue
       end
-      if s.name and (s.name:find("GitSign")) then
+      if s.name and (vim.startswith(s.name, "GitSign")) then
         right = s
       else
         left = s
