@@ -36,7 +36,7 @@ if not vim.env.SSH_TTY then
 end
 
 opt.conceallevel = 2 -- Hide * markup for bold and italic, but not markers with substitutions
-opt.cursorline = true -- Enable highlighting of the current line
+opt.cursorline = false -- Enable highlighting of the current line
 opt.expandtab = true -- Use spaces instead of tabs
 opt.formatoptions = "tcqjroln" -- tcqj
 opt.grepformat = "%f:%l:%c:%m"

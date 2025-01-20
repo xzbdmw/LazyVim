@@ -99,7 +99,6 @@ local diagnostic_goto = function(next, severity)
 end
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 map("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
-map("n", "<c-e>", diagnostic_goto(true), { desc = "Next Diagnostic" })
 map("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
 map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
 map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
@@ -128,7 +127,11 @@ map("n", "<leader>ub", function() LazyVim.toggle("background", false, {"light", 
 map("n", "<leader>g", function()
   _G.lazygit_previous_win = vim.api.nvim_get_current_win()
   require("config.utils").change_guicursor("vertical")
-  LazyVim.lazygit( { cwd = LazyVim.root.git() })
+  if vim.b.lib and vim.uv.fs_stat(vim.b.path..".git") ~= nil then
+    LazyVim.lazygit( { cwd = vim.b.path })
+  else
+    LazyVim.lazygit( { cwd = LazyVim.root.git() })
+  end
   FeedKeys("<C-v><c-l>", "n")
 end, { desc = "Lazygit (Root Dir)" })
 
@@ -153,9 +156,9 @@ map("t", "<C-k>", "<cmd>wincmd k<cr>", { desc = "Go to Upper Window" })
 map("t", "<C-l>", "<cmd>wincmd l<cr>", { desc = "Go to Right Window" })
 
 
-map("t", "<esc>", function ()
-  return "<c-v><f8>"
-end, { expr = true,desc = "esc hide" })
+-- map("t", "<esc>", function ()
+--   return "<c-v><f8>"
+-- end, { expr = true,desc = "esc hide" })
 
 map("t", "<c-_>", "<cmd>close<cr>", { desc = "which_key_ignore" })
 
