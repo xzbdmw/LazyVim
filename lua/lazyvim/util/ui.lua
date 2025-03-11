@@ -64,6 +64,12 @@ end
 
 ---@param sign? Sign
 ---@param len? number
+function M.icon_no_padding(sign, len)
+  return ""
+end
+
+---@param sign? Sign
+---@param len? number
 function M.icon(sign, len)
   sign = sign or {}
   len = len or 2
@@ -117,7 +123,7 @@ function M.statuscolumn()
       left = nil
     end
     -- Left: mark or non-git sign
-    components[1] = M.icon(left)
+    components[1] = vim.g.sign_padding and M.icon(left) or ""
     -- Right: fold icon or git sign (only if file)
     components[3] = is_file and M.icon(right) or ""
   end
