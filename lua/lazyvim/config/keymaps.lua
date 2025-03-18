@@ -60,7 +60,7 @@ map("v", "<", "<gv")
 map("v", ">", ">gv")
 
 -- lazy
-map("n", "<leader>L", "<cmd>Lazy<cr>", { desc = "Lazy" })
+map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
 -- new file
 map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
@@ -113,8 +113,8 @@ map("n", "<leader>ub", function() LazyVim.toggle("background", false, {"light", 
 -- lazygit
 map("n", "<leader>g", function()
   _G.lazygit_previous_win = vim.api.nvim_get_current_win()
-  if vim.b.lib and vim.uv.fs_stat(vim.b.path..".git") ~= nil then
-    LazyVim.lazygit( { cwd = vim.b.path })
+  if vim.b.lib ~= nil then
+    LazyVim.lazygit( { cwd = require("config.utils").git_root() })
   else
     LazyVim.lazygit( { cwd = LazyVim.root.git() })
   end
