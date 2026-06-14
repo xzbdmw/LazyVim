@@ -103,6 +103,7 @@ function M.toggle(buf)
     vim.g.autoformat = not M.enabled()
     vim.b.autoformat = nil
   end
+  require("config.utils").set_diagnostic_winbar()
   M.info()
 end
 
